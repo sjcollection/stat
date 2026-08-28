@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#070b14">
+  <title>SJ Insights — Professional Audience Analytics</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="ambient-grid"></div><div class="glow one"></div><div class="glow two"></div><div class="glow three"></div>
+  <header class="topbar">
+    <div class="brand"><span class="brand-mark">SJ</span><div><p class="eyebrow">AUDIENCE INTELLIGENCE</p><h1 id="pageTitle">SJ Insights</h1><p id="pageSubtitle" class="subtitle">Complete category, title, and anonymous visitor analytics.</p></div></div>
+    <div class="header-actions"><span id="connectionPill" class="connection checking"><i></i><b>Checking</b></span><button id="refreshButton" class="button ghost" type="button">&#8635; Refresh</button></div>
+  </header>
+
+  <main>
+    <section class="panel controls">
+      <div class="ranges">
+        <button class="range active" data-range="today">Today</button>
+        <button class="range" data-range="yesterday">Yesterday</button>
+        <button class="range" data-range="thisWeek">This Week</button>
+        <button class="range" data-range="lastWeek">Last Week</button>
+        <button class="range" data-range="thisMonth">This Month</button>
+        <button class="range" data-range="lastMonth">Last Month</button>
+        <button class="range" data-range="thisYear">This Year</button>
+        <button class="range" data-range="lastYear">Last Year</button>
+      </div>
+      <div class="custom">
+        <label>From <input type="date" id="startDate"></label>
+        <label>To <input type="date" id="endDate"></label>
+        <button id="customButton" class="button ghost" type="button">Apply dates</button>
+        <button id="downloadButton" class="button primary" type="button">Download report</button>
+      </div>
+    </section>
+
+    <section class="panel scope-panel">
+      <div class="scope-copy"><p class="eyebrow">REPORT SCOPE</p><h2 id="scopeTitle">All Categories</h2><p id="scopeDescription">Showing the complete website.</p></div>
+      <div class="scope-controls">
+        <button id="backAllButton" class="button back-all" type="button" hidden>← Back to All Statistics</button>
+        <label>Category<select id="categorySelect"><option value="">All Categories</option></select></label>
+        <label>Active visitor period<div class="active-input"><input id="activeValue" type="number" value="20" min="1" max="1440"><select id="activeUnit"><option value="1">Minutes</option><option value="60">Hours</option></select><button id="activeApply" class="button ghost" type="button">Apply</button></div></label>
+      </div>
+    </section>
+
+    <section id="visitorProfile" class="panel visitor-profile" hidden>
+      <div class="profile-identity"><span id="profileAvatar" class="visitor-avatar large">SJ</span><div><p class="eyebrow">ANONYMOUS VISITOR PROFILE</p><h2 id="visitorName">Visitor</h2><p id="visitorLifetime">Loading visitor history...</p></div></div>
+      <button id="allStatsButton" class="button ghost" type="button">Open complete statistics ↗</button>
+    </section>
+
+    <div class="status"><span><i></i><strong id="rangeLabel">Today</strong></span><small id="updatedAt">Loading report...</small></div>
+    <section class="metrics">
+      <article class="metric purple tappable" data-jump="visitors"><span>Anonymous visitors</span><strong id="metricVisitors">-</strong><small>Unique browsers <b>View profiles →</b></small></article>
+      <article class="metric blue"><span>Website visits</span><strong id="metricSessions">-</strong><small>Separate browsing visits</small></article>
+      <article class="metric cyan tappable" data-jump="categories"><span>Category clicks</span><strong id="metricCategoryClicks">-</strong><small>Categories opened <b>View categories →</b></small></article>
+      <article class="metric green tappable" data-jump="titles"><span>Titles opened</span><strong id="metricTitleOpens">-</strong><small>Title-page clicks <b>View titles →</b></small></article>
+      <article class="metric amber tappable" data-jump="activity"><span>Recently active</span><strong id="metricActive">-</strong><small id="activeCaption">Within 20 minutes <b>View activity →</b></small></article>
+    </section>
+
+    <section class="rankings">
+      <article id="categories" class="panel wide-panel"><div class="heading"><div><p class="eyebrow">CATEGORY PERFORMANCE</p><h2>All Categories</h2></div><small>Click a category to open its report ↗</small></div><div id="categoryPerformance" class="performance-list"></div><div class="list-actions"><button class="see-more" data-list="categories" type="button" hidden>See more</button><button class="see-less" data-list="categories" type="button" hidden>See less</button></div></article>
+      <article id="titles" class="panel"><p class="eyebrow">CONTENT PERFORMANCE</p><h2>Top Titles</h2><div id="topTitles" class="list"></div><div class="list-actions"><button class="see-more" data-list="titles" type="button" hidden>See more</button><button class="see-less" data-list="titles" type="button" hidden>See less</button></div></article>
+      <article id="visitors" class="panel"><p class="eyebrow">AUDIENCE RANKING</p><h2>Top Visitors</h2><p class="panel-note">Click a visitor to open their profile.</p><div id="topVisitors" class="visitor-list"></div><div class="list-actions"><button class="see-more" data-list="visitors" type="button" hidden>See more</button><button class="see-less" data-list="visitors" type="button" hidden>See less</button></div></article>
+    </section>
+
+    <section class="lower">
+      <article class="panel"><p class="eyebrow">AUDIENCE</p><h2>Devices</h2><div id="deviceBreakdown" class="devices"></div></article>
+      <article id="health" class="panel health-panel"><div class="heading"><div><p class="eyebrow">SYSTEM HEALTH</p><h2>Tracking connection</h2></div><button id="executionsButton" class="button ghost" type="button">Execution history ↗</button></div><div class="health-grid"><div><span class="health-icon good">✓</span><p><small>Statistics API</small><strong id="apiHealth">Checking...</strong></p></div><div><span class="health-icon">◷</span><p><small>Last recorded click</small><strong id="lastEvent">Checking...</strong></p></div><div><span class="health-icon">↻</span><p><small>Dashboard refresh</small><strong id="lastRefresh">Checking...</strong></p></div></div></article>
+    </section>
+
+    <section id="activity" class="panel activity">
+      <div class="heading"><div><p class="eyebrow">CATEGORY AND TITLE EVENTS ONLY</p><h2>Recent Activity</h2></div><span class="live"><i></i> LIVE</span></div>
+      <div class="table"><table><thead><tr><th>Time</th><th>Visitor</th><th>Action</th><th>Category</th><th>Details</th><th>Device</th></tr></thead><tbody id="activityBody"></tbody></table></div>
+      <div id="mobileActivity" class="mobile-activity"></div>
+    </section>
+    <section id="errorBox" class="error" hidden></section>
+    <footer>Anonymous statistics only. Season, episode and Play clicks are not recorded.</footer>
+  </main>
+
+  <div id="loading" class="loading"><span></span><p>Preparing your report...</p></div>
+  <div id="toast" class="toast"></div>
+  <nav class="mobile-nav" aria-label="Dashboard navigation"><button data-jump="top">⌂<span>Overview</span></button><button data-jump="categories">▦<span>Categories</span></button><button data-jump="titles">▶<span>Titles</span></button><button data-jump="visitors">◉<span>Visitors</span></button></nav>
+  <script src="config.js"></script>
+  <script src="dashboard.js"></script>
+</body>
+</html>
